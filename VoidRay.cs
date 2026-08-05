@@ -1,33 +1,22 @@
 ﻿using MelonLoader;
 using static SC2Expansion.ModMain;
 using SC2Expansion;
-using MelonLoader.Utils;
 using UnityEngine;
 using Il2CppAssets.Scripts.Models.Towers.Upgrades;
 using Il2CppInterop.Runtime;
 using Il2CppAssets.Scripts.Models.TowerSets;
-using Il2CppAssets.Scripts.Unity;
 using Il2CppAssets.Scripts.Models.Towers;
 using Il2CppAssets.Scripts.Simulation.Towers.Weapons;
-using Il2CppAssets.Scripts.Simulation.Towers;
 using Il2CppAssets.Scripts.Models.GenericBehaviors;
-using Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors;
 using Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors;
 using Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack;
-using Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities;
 using Il2CppAssets.Scripts.Models.Towers.Weapons;
 using Il2CppInterop.Runtime.InteropTypes.Arrays;
 using Il2CppAssets.Scripts.Models;
 using Il2CppAssets.Scripts.Models.Towers.Projectiles;
 using Il2CppAssets.Scripts.Models.Towers.Behaviors.Emissions;
-using Il2CppAssets.Scripts.Models.Towers.Weapons.Behaviors;
-using UnityEngine.Playables;
-using System.Collections;
-using Il2CppInterop.Runtime.Attributes;
 using Il2CppAssets.Scripts.Models.Towers.Behaviors;
-using UnityEngine.InputSystem;
 using Il2CppNinjaKiwi.Common.ResourceUtils;
-using Il2CppAssets.Scripts.Unity.Effects;
 [assembly:MelonGame("Ninja Kiwi","BloonsTD6")]
 [assembly:MelonInfo(typeof(VoidRay.SC2ModMain),VoidRay.ModHelperData.Name,VoidRay.ModHelperData.Version,"Silentstorm")]
 namespace VoidRay{
@@ -155,7 +144,7 @@ namespace VoidRay{
             voidRayBeamEmiss.displayPath=new($"{Name}-Beam",new($"{Name}-Beam"));
             voidRayBeamWeapon.projectile.behaviors.GetModel<DamageModel>().damage=1;
             voidRay.behaviors=voidRayBehav.ToArray();
-            SetSounds(voidRay,$"{Name}-",true,true,true,false);
+            SetSounds(voidRay,$"{Name}-",true,true,true,false,false);
             return voidRay;
         }
         public TowerModel PrismaticRange(){
@@ -235,7 +224,7 @@ namespace VoidRay{
                 }
             }
             beamProj.behaviors=beamProjBehav.ToArray();
-            SetSounds(voidRay,$"{Name}-Destroyer",true,true,false,false);
+            SetSounds(voidRay,$"{Name}-Destroyer",true,true,false,false,false);
             SetUpgradeSounds(voidRayBehav.GetModel<CreateSoundOnUpgradeModel>(),$"{Name}-Mohandar");
             return voidRay;
         }
@@ -259,7 +248,7 @@ namespace VoidRay{
             beamProjBehav.GetModel<DamageModifierForTagModel>().damageMultiplier+=3;
             beamProj.behaviors=beamProjBehav.ToArray();
             voidRayBehav.GetModel<DisplayModel>().display=voidRay.display;
-            SetSounds(voidRay,$"{Name}-Mohandar",true,true,false,false);
+            SetSounds(voidRay,$"{Name}-Mohandar",true,true,false,false,false);
             return voidRay;
         }
         public override void Attack(Weapon weapon){
